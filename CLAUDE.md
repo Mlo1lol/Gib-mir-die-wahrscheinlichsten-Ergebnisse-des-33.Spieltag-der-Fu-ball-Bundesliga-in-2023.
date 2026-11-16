@@ -1,0 +1,16 @@
+# Projektregeln
+
+## Websites und Frontend
+Wenn eine Website, Landingpage oder Oberfläche gebaut oder überarbeitet wird, immer die Design-Skills in `.claude/skills/` nutzen:
+
+1. **Neue Website von Grund auf** → Skill `design-taste-frontend` (Taste Skill) für Aufbau, Design-System, Fotos und die Browser-Prüfung am Ende.
+2. **Verfeinern und prüfen** → Skill `impeccable`:
+   - `/impeccable critique` und `/impeccable audit` vor der Fertigmeldung
+   - `/impeccable polish`, `adapt` (Mobilgeräte), `harden` und `optimize` für den Feinschliff
+3. Ergebnis immer per Screenshot (Playwright/Chromium) auf Desktop und Handy prüfen.
+
+Ziel: moderne, hochwertige, schnelle Websites ohne generischen „KI-Look“.
+
+## Quellen
+- `.claude/skills/impeccable` und `.claude/agents/impeccable-*`: https://github.com/pbakaus/impeccable (Apache 2.0). Nur die Dateien, ohne Hooks.
+- `.claude/skills/taste-skill`: https://github.com/Leonxlnx/taste-skill (MIT)
