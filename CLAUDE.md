@@ -7,10 +7,11 @@ Wenn eine Website, Landingpage oder Oberfläche gebaut oder überarbeitet wird, 
 2. **Verfeinern und prüfen** → Skill `impeccable`:
    - `/impeccable critique` und `/impeccable audit` vor der Fertigmeldung
    - `/impeccable polish`, `adapt` (Mobilgeräte), `harden` und `optimize` für den Feinschliff
-3. Ergebnis immer per Screenshot (Playwright/Chromium) auf Desktop und Handy prüfen.
+3. Ergebnis immer im echten Browser prüfen: mit dem Playwright-MCP-Server (`.mcp.json`) die Seite öffnen, durchklicken, Konsole auf Fehler prüfen und Screenshots auf Desktop (1440 px) und Handy (390 px) machen.
 
 Ziel: moderne, hochwertige, schnelle Websites ohne generischen „KI-Look“.
 
 ## Quellen
 - `.claude/skills/impeccable` und `.claude/agents/impeccable-*`: https://github.com/pbakaus/impeccable (Apache 2.0). Nur die Dateien, ohne Hooks.
 - `.claude/skills/taste-skill`: https://github.com/Leonxlnx/taste-skill (MIT)
+- `.mcp.json` → Playwright MCP: https://github.com/microsoft/playwright-mcp (Apache 2.0)
