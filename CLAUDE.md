@@ -9,6 +9,9 @@ Wenn eine Website, Landingpage oder Oberfläche gebaut oder überarbeitet wird, 
    - `/impeccable polish`, `adapt` (Mobilgeräte), `harden` und `optimize` für den Feinschliff
 3. Ergebnis immer im echten Browser prüfen: mit dem Playwright-MCP-Server (`.mcp.json`) die Seite öffnen, durchklicken, Konsole auf Fehler prüfen und Screenshots auf Desktop (1440 px) und Handy (390 px) machen.
 
+## Einbringcheck BHKW
+`einbringcheck/index.html` ist eine einzelne Datei ohne externe Abhängigkeiten (Einbringweg, Leitungslängen, Protokoll). Rechenlogik zwischen `CALC:START` und `CALC:END`. Nach jeder Änderung `node einbringcheck/test-calc.mjs` ausführen.
+
 ## Große Aufgaben
 Bei langen oder mehrteiligen Aufgaben den Skill `unlazy` nutzen: zuerst `GATES.md` mit prüfbaren Teilzielen anlegen, am Ende mit `node .claude/skills/unlazy/scripts/gate-check.mjs --status GATES.md` prüfen und erst dann „fertig“ melden. Nichts als erledigt melden, was nicht belegt ist. Keine Platzhalter.
 

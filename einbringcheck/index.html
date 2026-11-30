@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c3a47">
+<title>Einbringcheck BHKW</title>
+<style>
+:root {
+  --ground: #f3f1ec;
+  --surface: #ffffff;
+  --surface-2: #eceae4;
+  --ink: #17212b;
+  --ink-2: #4a5662;
+  --line: #d9d5cb;
+  --line-strong: #b9b4a7;
+  --shell: #0c3a47;
+  --shell-ink: #eef6f8;
+  --shell-ink-2: #a9c6cf;
+  --primary: #0f5c6e;
+  --primary-ink: #ffffff;
+  --primary-soft: #d8eaee;
+  --ok: #1b6f46;       --ok-bg: #dcefe3;
+  --warn: #7a4e00;     --warn-bg: #fbecc8;
+  --fail: #a8231b;     --fail-bg: #fadcd8;
+  --idle: #5b6672;     --idle-bg: #e4e2db;
+  --focus: #b84e12;
+  --radius: 8px;
+  --fs-s: 0.8125rem; --fs-m: 0.9375rem; --fs-b: 1rem; --fs-l: 1.125rem; --fs-xl: 1.375rem;
+  --t: 160ms cubic-bezier(.2,.7,.2,1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #10181d;
+    --surface: #18232a;
+    --surface-2: #1f2c34;
+    --ink: #e8eef1;
+    --ink-2: #a3b1ba;
+    --line: #2b3a43;
+    --line-strong: #44565f;
+    --shell: #0a2c37;
+    --primary: #5fb4c7;
+    --primary-ink: #06222a;
+    --primary-soft: #1d3d47;
+    --ok: #6fd09b;   --ok-bg: #173826;
+    --warn: #f0c26a; --warn-bg: #3d2f10;
+    --fail: #ff9d93; --fail-bg: #4a1c18;
+    --idle: #a3b1ba; --idle-bg: #26333b;
+    --focus: #ff9a5c;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 400 var(--fs-b)/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: var(--line-strong) transparent;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+::selection { background: var(--primary); color: var(--primary-ink); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+input, select, button, summary { font: inherit; color: inherit; }
+input, select { caret-color: var(--primary); accent-color: var(--primary); }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Shell */
+.bar {
+  background: var(--shell); color: var(--shell-ink);
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+}
+.bar h1 { margin: 0; font-size: var(--fs-l); font-weight: 650; letter-spacing: -0.005em; white-space: nowrap; }
+.bar .save { font-size: var(--fs-s); color: var(--shell-ink-2); text-align: right; }
+.tabs {
+  position: sticky; top: 0; z-index: 5; background: var(--shell);
+  display: flex; gap: 0; padding: 0 8px; border-top: 1px solid rgb(255 255 255 / .12);
+  overflow-x: auto; scrollbar-width: none;
+}
+.tabs button {
+  flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 10px; background: none; border: 0;
+  color: var(--shell-ink-2); font-weight: 560; font-size: var(--fs-m); cursor: pointer;
+  border-bottom: 3px solid transparent; transition: color var(--t), border-color var(--t);
+  white-space: nowrap;
+}
+.tabs button:hover { color: var(--shell-ink); }
+.tabs button[aria-selected="true"] { color: #fff; border-bottom-color: #fff; }
+.tabs button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+main { max-width: 760px; margin: 0 auto; padding: 16px 16px 72px; }
+.panel[hidden] { display: none; }
+h2 { font-size: var(--fs-l); margin: 28px 0 10px; font-weight: 650; }
+h2:first-child { margin-top: 4px; }
+h3 { font-size: var(--fs-b); margin: 18px 0 6px; font-weight: 650; }
+p { margin: 0 0 10px; }
+.hint { color: var(--ink-2); font-size: var(--fs-m); max-width: 62ch; }
+
+/* Forms */
+.grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .grid.c2 { grid-template-columns: 1fr 1fr; } .grid.c3 { grid-template-columns: repeat(3, 1fr); } }
+.grid.c3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 420px) { .grid.c3.stack { grid-template-columns: 1fr 1fr; } }
+.f { display: block; min-width: 0; }
+.f .l { display: block; font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+.in { position: relative; display: flex; align-items: center; }
+.in input, .in select, .f > input {
+  width: 100%; min-height: 46px; padding: 8px 12px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 16px;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+.in input:hover, .in select:hover { border-color: var(--ink-2); }
+.in input:focus-visible, .in select:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.in input::placeholder { color: var(--idle); opacity: .8; }
+.in .u { position: absolute; right: 12px; color: var(--ink-2); font-size: var(--fs-s); pointer-events: none; }
+.in.has-u input { padding-right: 46px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-m); min-height: 44px; padding: 8px 0; }
+.check input { width: 22px; height: 22px; margin-top: 1px; flex: none; }
+details.opt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin: 14px 0; }
+details.opt > summary { cursor: pointer; padding: 12px 14px; min-height: 48px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+details.opt > summary::-webkit-details-marker { display: none; }
+details.opt > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); transition: transform var(--t); margin-right: 4px; }
+details.opt[open] > summary::after { transform: rotate(-135deg); }
+details.opt .body { padding: 0 14px 14px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  font-weight: 600; font-size: var(--fs-m); cursor: pointer; transition: background var(--t), border-color var(--t);
+}
+.btn:hover { background: var(--surface-2); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.icon { width: 44px; padding: 0; }
+.btn.ghost { border-color: transparent; background: none; }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn.danger:hover { color: var(--fail); border-color: var(--fail); background: var(--fail-bg); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.addbar { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0 18px; }
+.addbar .btn { justify-content: flex-start; }
+
+/* Verdict */
+.verdict {
+  margin: 0 -16px 16px; padding: 12px 16px;
+  background: var(--cb, var(--idle-bg)); color: var(--c, var(--ink));
+  border-bottom: 1px solid var(--c, var(--line-strong)); display: flex; gap: 12px; align-items: flex-start;
+  transition: background var(--t), color var(--t);
+}
+.verdict .ic { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--c, var(--idle)); display: grid; place-items: center; }
+.verdict .ic svg { width: 20px; height: 20px; }
+.verdict b { display: block; font-size: var(--fs-xl); line-height: 1.2; }
+.verdict .sub { color: var(--ink); font-size: var(--fs-m); margin-top: 4px; }
+.verdict .sub span { display: block; }
+
+.s-ok { --c: var(--ok); --cb: var(--ok-bg); }
+.s-knapp { --c: var(--warn); --cb: var(--warn-bg); }
+.s-fail { --c: var(--fail); --cb: var(--fail-bg); }
+.s-offen, .s-leer { --c: var(--idle); --cb: var(--idle-bg); }
+
+/* Route */
+ol.route { list-style: none; margin: 0; padding: 0; }
+ol.route > li { position: relative; padding: 0 0 14px 46px; }
+ol.route > li::after { content: ""; position: absolute; left: 15px; top: 34px; bottom: -2px; width: 2px; background: var(--line-strong); }
+ol.route > li:last-child::after { display: none; }
+.dot { position: absolute; left: 0; top: 4px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--cb); color: var(--c); border: 2px solid var(--c); font-weight: 700; font-size: var(--fs-s); }
+.dot svg { width: 18px; height: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 14px; }
+.card .head { display: flex; gap: 6px; align-items: flex-end; margin-bottom: 10px; }
+.card .head .f { flex: 1; }
+.tag { display: inline-block; font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); background: var(--surface-2); border-radius: 4px; padding: 1px 8px; margin-bottom: 6px; }
+.res { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--fs-m); }
+.res .st { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--c); }
+.res .st svg { width: 18px; height: 18px; }
+.res .note { color: var(--ink-2); margin: 6px 0 0; font-size: var(--fs-s); }
+.m { display: grid; grid-template-columns: 78px 1fr auto; gap: 4px 10px; align-items: center; margin-top: 8px; font-size: var(--fs-s); }
+.m .lab { color: var(--ink-2); font-weight: 600; }
+.m .num { text-align: right; white-space: nowrap; }
+.m .num b { color: var(--c); }
+.track { position: relative; height: 12px; background: var(--surface-2); border-radius: 6px; }
+.track .need { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); border-radius: 6px; opacity: .85; transition: width var(--t); }
+.track .tick { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--ink); border-radius: 2px; transition: left var(--t); }
+.legend { color: var(--ink-2); font-size: var(--fs-s); margin: 4px 0 12px; }
+
+.empty { border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 18px; color: var(--ink-2); background: var(--surface); }
+.empty b { color: var(--ink); display: block; margin-bottom: 4px; }
+
+/* Leitungen */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-s); font-weight: 700; background: var(--surface-2); border-radius: 999px; padding: 2px 10px 2px 8px; margin-bottom: 6px; }
+.chip i { width: 10px; height: 10px; border-radius: 3px; display: block; background: var(--mc, var(--idle)); }
+.mc-strom { --mc: #d99a00; } .mc-steuer { --mc: #7a5cc2; } .mc-vl { --mc: #c8372d; } .mc-rl { --mc: #2f6fc4; }
+.mc-gas { --mc: #e8c400; } .mc-abgas { --mc: #6b7480; } .mc-kond { --mc: #3a9a9a; } .mc-wasser { --mc: #2a9d5c; } .mc-sonst { --mc: #8a8f98; }
+.lcard { margin-bottom: 12px; }
+.lcard .head { align-items: flex-end; flex-wrap: wrap; }
+.lcard .head .f.grow { flex: 1 1 200px; }
+.sum { font-size: var(--fs-m); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.sum b { font-size: var(--fs-l); }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-m); background: var(--surface); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: var(--fs-s); color: var(--ink-2); font-weight: 650; background: var(--surface-2); }
+td.r, th.r { text-align: right; }
+tfoot td { font-weight: 700; border-top: 2px solid var(--line-strong); border-bottom: 0; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.tw table { min-width: 0; }
+.tw th, .tw td { padding: 8px 8px; }
+.st-cell { font-weight: 700; color: var(--c); white-space: nowrap; }
+
+/* Protokoll */
+.doc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.doc h2 { margin-top: 22px; }
+.doc h2:first-of-type { margin-top: 0; }
+.doc dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: var(--fs-m); }
+.doc dt { color: var(--ink-2); } .doc dd { margin: 0; }
+.sign { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; font-size: var(--fs-s); color: var(--ink-2); }
+.sign div { border-top: 1px solid var(--ink-2); padding-top: 4px; }
+.fine { font-size: var(--fs-s); color: var(--ink-2); margin-top: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+
+/* Toast */
+.toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
+  background: var(--ink); color: var(--ground); border-radius: var(--radius); padding: 8px 8px 8px 16px; display: flex; gap: 10px; align-items: center;
+  box-shadow: 0 6px 18px rgb(0 0 0 / .28); max-width: calc(100vw - 32px); }
+.toast[hidden] { display: none; }
+.toast .btn { min-height: 36px; background: transparent; color: inherit; border-color: currentColor; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; color: #000; }
+  .bar, .tabs, .actions, .toast, .noprint { display: none !important; }
+  .panel { display: none !important; }
+  #tab-protokoll { display: block !important; }
+  main { max-width: none; padding: 0; }
+  .doc { border: 0; padding: 0; }
+  .tw { overflow: visible; border: 0; }
+  .tw table { min-width: 0; }
+  tr, .sign { break-inside: avoid; }
+  :root { --surface: #fff; --surface-2: #eee; --ink: #000; --ink-2: #333; --line: #bbb; --line-strong: #888; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-7h14v7h-2M7 14h10v6H7z"/></symbol>
+  <symbol id="i-down-file" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></symbol>
+  <symbol id="i-up-file" viewBox="0 0 24 24"><path d="M12 15V5M8 9l4-4 4 4M5 19h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01"/></symbol>
+</svg>
+
+<header class="bar">
+  <h1>Einbringcheck BHKW</h1>
+  <span class="save" id="saveState">Noch nichts gespeichert</span>
+</header>
+<nav class="tabs" role="tablist" aria-label="Bereiche">
+  <button role="tab" id="t-geraet" aria-controls="tab-geraet" aria-selected="true">Gerät</button>
+  <button role="tab" id="t-weg" aria-controls="tab-weg" aria-selected="false" tabindex="-1">Weg</button>
+  <button role="tab" id="t-leitungen" aria-controls="tab-leitungen" aria-selected="false" tabindex="-1">Leitungen</button>
+  <button role="tab" id="t-protokoll" aria-controls="tab-protokoll" aria-selected="false" tabindex="-1">Protokoll</button>
+</nav>
+
+<main>
+  <section class="panel" id="tab-geraet" role="tabpanel" aria-labelledby="t-geraet"></section>
+  <section class="panel" id="tab-weg" role="tabpanel" aria-labelledby="t-weg" hidden></section>
+  <section class="panel" id="tab-leitungen" role="tabpanel" aria-labelledby="t-leitungen" hidden></section>
+  <section class="panel" id="tab-protokoll" role="tabpanel" aria-labelledby="t-protokoll" hidden></section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="btn" id="toastBtn" type="button">Rückgängig</button></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script>
+/*CALC:START*/
+const CALC = (() => {
+  function num(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    if (v == null) return 0;
+    let s = String(v).trim().replace(/\s/g, '');
+    if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '');
+    s = s.replace(',', '.');
+    const n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+
+  // Längste starre Rechteck-Länge (Breite w), die um eine rechtwinklige Ecke
+  // zwischen Gängen der Breite a und b geschwenkt werden kann (alles in cm).
+  function cornerMax(a, b, w) {
+    if (!(a > 0 && b > 0)) return 0;
+    if (w < 0) w = 0;
+    if (w > Math.min(a, b)) return 0;
+    let best = Infinity;
+    const N = 4000;
+    for (let i = 1; i < N; i++) {
+      const t = (i / N) * Math.PI / 2, s = Math.sin(t), c = Math.cos(t);
+      const v = (a - w * c) / s + (b - w * s) / c;
+      if (v < best) best = v;
+    }
+    return best;
+  }
+
+  const NAMES = { L: 'Länge', B: 'Breite', H: 'Höhe' };
+
+  function orientations(u, kippen) {
+    const D = { L: num(u.laenge), B: num(u.breite), H: num(u.hoehe) };
+    const verts = kippen ? ['H', 'B', 'L'] : ['H'];
+    const out = [];
+    for (const v of verts) {
+      const others = ['L', 'B', 'H'].filter(k => k !== v);
+      const ordered = v === 'H' ? ['B', 'L'] : others;
+      for (const w of ordered) {
+        const l = others.find(k => k !== w);
+        out.push({ v, w, l, V: D[v], W: D[w], Lg: D[l],
+          label: NAMES[v] + ' aufrecht, ' + NAMES[w] + ' quer, ' + NAMES[l] + ' in Fahrtrichtung' });
+      }
+    }
+    return out;
+  }
+
+  function assumptions(u) {
+    return { s: Math.max(0, num(u.sicherheit)), z: Math.max(0, num(u.zuschlag)), warn: Math.max(0, num(u.warn)) };
+  }
+
+  function statusOf(slack, warn) { return slack < 0 ? 'fail' : (slack < warn ? 'knapp' : 'ok'); }
+
+  // Prüft eine Engstelle in einer festen Lage o.
+  function evalElement(el, o, A, gewicht) {
+    const a = num(el.breite), h = num(el.hoehe);
+    const b = el.typ === 'kurve' ? (num(el.breite2) || a) : a;
+    if (!(a > 0) || !(h > 0)) return { status: 'offen', rows: [] };
+    const needW = o.W + 2 * A.s;
+    const needH = o.V + A.z + A.s;
+    const rows = [];
+    let slack;
+    let mode = null;
+    if (el.typ === 'kurve') {
+      const lmax = cornerMax(a, b, needW);
+      const rot = Math.min(Math.min(a, b) - needW, lmax - o.Lg);
+      const tra = Math.min(a - needW, b - 2 * A.s - o.Lg);
+      const useRot = rot >= tra;
+      mode = useRot ? 'schwenken' : 'quer';
+      const clearW = useRot ? Math.min(a, b) : a;
+      const clearL = useRot ? lmax : b - 2 * A.s;
+      rows.push({ label: 'Gangbreite', need: needW, clear: clearW });
+      rows.push({ label: 'Höhe', need: needH, clear: h });
+      rows.push({ label: 'Länge in Ecke', need: o.Lg, clear: clearL });
+      slack = Math.min(clearW - needW, h - needH, clearL - o.Lg);
+    } else {
+      rows.push({ label: 'Breite', need: needW, clear: a });
+      rows.push({ label: 'Höhe', need: needH, clear: h });
+      slack = Math.min(a - needW, h - needH);
+    }
+    rows.forEach(r => { r.slack = r.clear - r.need; r.status = statusOf(r.slack, A.warn); });
+    let status = statusOf(slack, A.warn);
+    const maxLast = num(el.last);
+    const lastFail = maxLast > 0 && gewicht > maxLast;
+    if (lastFail) status = 'fail';
+    return { status, slack, rows, mode, lastFail, maxLast };
+  }
+
+  function evaluate(state) {
+    const u = state.einheit;
+    const A = assumptions(u);
+    const g = num(u.gewicht);
+    const dimsOk = num(u.laenge) > 0 && num(u.breite) > 0 && num(u.hoehe) > 0;
+    const weg = state.weg || [];
+    const res = { A, dimsOk, orientation: null, items: [], status: 'leer', engpass: null, maxW: null, maxH: null };
+    if (!dimsOk) { res.status = 'geraet'; return res; }
+    const orients = orientations(u, !!u.kippen);
+    let bestIdx = 0, bestScore = -Infinity;
+    orients.forEach((o, i) => {
+      let score = Infinity, any = false;
+      weg.forEach(el => {
+        const r = evalElement(el, o, A, g);
+        if (r.status !== 'offen') { any = true; score = Math.min(score, r.slack); }
+      });
+      if (!any) score = 0;
+      if (score > bestScore + 1e-9) { bestScore = score; bestIdx = i; }
+    });
+    const o = orients[bestIdx];
+    res.orientation = o;
+    res.items = weg.map(el => evalElement(el, o, A, g));
+    if (!weg.length) { res.status = 'leer'; return res; }
+    const done = res.items.filter(r => r.status !== 'offen');
+    if (res.items.some(r => r.status === 'fail')) res.status = 'fail';
+    else if (res.items.some(r => r.status === 'knapp')) res.status = 'knapp';
+    else if (done.length < res.items.length) res.status = 'offen';
+    else res.status = 'ok';
+    // Engpass = kleinste Luft
+    let min = Infinity;
+    res.items.forEach((r, i) => {
+      if (r.status === 'offen') return;
+      r.rows.forEach(row => {
+        if (row.slack < min) { min = row.slack; res.engpass = { index: i, row: row.label, slack: row.slack }; }
+      });
+    });
+    // größte durchgehende Maße (ohne Ecken-Länge)
+    weg.forEach(el => {
+      const a = num(el.breite), h = num(el.hoehe);
+      if (a > 0 && el.typ !== 'kurve') res.maxW = res.maxW == null ? a - 2 * A.s : Math.min(res.maxW, a - 2 * A.s);
+      if (a > 0 && el.typ === 'kurve') { const m = Math.min(a, num(el.breite2) || a) - 2 * A.s; res.maxW = res.maxW == null ? m : Math.min(res.maxW, m); }
+      if (h > 0) res.maxH = res.maxH == null ? h - A.z - A.s : Math.min(res.maxH, h - A.z - A.s);
+    });
+    return res;
+  }
+
+  function lineLength(l, set) {
+    const run = Math.abs(num(l.dx)) + Math.abs(num(l.dy)) + Math.abs(num(l.dz));
+    if (!(run > 0)) return { run: 0, len: 0, order: 0 };
+    const len = run * (1 + Math.max(0, num(set.reserve)) / 100)
+      + Math.max(0, num(l.bogen)) * Math.max(0, num(set.bogen))
+      + 2 * Math.max(0, num(set.ende));
+    const order = Math.ceil(len * 2 - 1e-9) / 2;
+    return { run, len, order };
+  }
+
+  function totals(state) {
+    const by = {};
+    let all = { len: 0, order: 0, cost: 0 };
+    (state.leitungen || []).forEach(l => {
+      const r = lineLength(l, state.lt);
+      const cost = r.order * Math.max(0, num(l.preis));
+      const m = l.medium;
+      by[m] = by[m] || { len: 0, order: 0, cost: 0, n: 0 };
+      by[m].len += r.len; by[m].order += r.order; by[m].cost += cost; by[m].n++;
+      all.len += r.len; all.order += r.order; all.cost += cost;
+    });
+    return { by, all };
+  }
+
+  return { num, cornerMax, orientations, evalElement, evaluate, lineLength, totals };
+})();
+/*CALC:END*/
+</script>
+
+<script>
+(() => {
+  'use strict';
+  const { num } = CALC;
+  const KEY = 'einbringcheck.v1';
+
+  const MEDIA = {
+    strom: 'Strom (Leistung)', steuer: 'Steuerung / Daten', vl: 'Heizung Vorlauf', rl: 'Heizung Rücklauf',
+    gas: 'Gas', abgas: 'Abgas', kond: 'Kondensat', wasser: 'Wasser / Sicherheit', sonst: 'Sonstiges'
+  };
+  const TYPES = { tuer: 'Tür', flur: 'Flur / Gang', treppe: 'Treppe', kurve: 'Ecke', aufzug: 'Aufzug', sonst: 'Sonstige Engstelle' };
+  const TYPE_HINT = {
+    tuer: 'Lichte Maße im geöffneten Zustand, ohne Türblatt im Weg.',
+    flur: 'Engste Stelle im Gang messen, auch Rohre, Kabeltrassen und Lampen unter der Decke.',
+    treppe: 'Breite zwischen den Handläufen, Höhe als Kopfhöhe an der niedrigsten Stelle.',
+    kurve: 'Gangbreite vor und nach der Ecke. Drehen auf der Stelle ist nicht berücksichtigt.',
+    aufzug: 'Lichte Türmaße der Kabine. Tragkraft unter „Weitere Angaben“ eintragen.',
+    sonst: 'Zum Beispiel Kellerfenster, Lichtschacht oder Durchbruch.'
+  };
+
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const today = () => new Date().toISOString().slice(0, 10);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (n, d = 1) => (isFinite(n) ? n : 0).toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: d });
+  const eur = n => (isFinite(n) ? n : 0).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+  const icon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+  function defaults() {
+    return {
+      v: 1,
+      projekt: { name: '', adresse: '', datum: today(), bearbeiter: '' },
+      einheit: { bezeichnung: '', laenge: '', breite: '', hoehe: '', gewicht: '', zuschlag: '10', sicherheit: '5', warn: '3', kippen: false },
+      weg: [],
+      lt: { reserve: '10', bogen: '0.2', ende: '0.5' },
+      leitungen: ['strom', 'steuer', 'vl', 'rl', 'gas', 'abgas', 'kond'].map(m => newLine(m))
+    };
+  }
+  function newLine(medium) { return { id: uid(), medium, name: '', dx: '', dy: '', dz: '', bogen: '', preis: '' }; }
+  function newEl(typ) {
+    const n = state.weg.filter(e => e.typ === typ).length + 1;
+    return { id: uid(), typ, name: TYPES[typ] + ' ' + n, breite: '', breite2: '', hoehe: '', last: '', notiz: '' };
+  }
+
+  let state = defaults();
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) state = merge(defaults(), JSON.parse(raw));
+  } catch (e) { /* ohne Speicher weiterarbeiten */ }
+
+  function merge(base, saved) {
+    const out = { ...base, ...saved };
+    out.projekt = { ...base.projekt, ...(saved.projekt || {}) };
+    out.einheit = { ...base.einheit, ...(saved.einheit || {}) };
+    out.lt = { ...base.lt, ...(saved.lt || {}) };
+    out.weg = Array.isArray(saved.weg) ? saved.weg : [];
+    out.leitungen = Array.isArray(saved.leitungen) ? saved.leitungen : base.leitungen;
+    return out;
+  }
+
+  let saveTimer;
+  function save() {
+    const el = $('#saveState');
+    try { localStorage.setItem(KEY, JSON.stringify(state)); el.textContent = 'Gespeichert'; }
+    catch (e) { el.textContent = 'Nicht gespeichert, bitte Daten sichern'; }
+  }
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- Bausteine ---------- */
+  function field(label, scope, key, val, o = {}) {
+    const id = o.id ? ` data-id="${o.id}"` : '';
+    const mode = o.text ? 'text' : 'decimal';
+    const type = o.type || 'text';
+    const inputmode = type === 'text' ? ` inputmode="${mode}"` : '';
+    return `<label class="f"><span class="l">${label}</span><span class="in${o.unit ? ' has-u' : ''}">` +
+      `<input type="${type}"${inputmode} data-s="${scope}" data-k="${key}"${id} value="${esc(val)}"` +
+      `${o.ph ? ` placeholder="${esc(o.ph)}"` : ''} autocomplete="off" enterkeyhint="next">` +
+      `${o.unit ? `<span class="u">${o.unit}</span>` : ''}</span></label>`;
+  }
+  function statusIcon(s) { return s === 'ok' ? 'check' : s === 'knapp' ? 'warn' : s === 'fail' ? 'x' : 'dots'; }
+  const STATUS_TXT = { ok: 'Passt', knapp: 'Passt knapp', fail: 'Passt nicht', offen: 'Maße fehlen', leer: 'Leer' };
+
+  /* ---------- Gerät ---------- */
+  function renderGeraet() {
+    const p = state.projekt, u = state.einheit;
+    $('#tab-geraet').innerHTML = `
+      <h2>Projekt</h2>
+      <div class="grid c2">
+        ${field('Kunde / Projekt', 'projekt', 'name', p.name, { text: true, ph: 'z. B. Wohnanlage Musterweg' })}
+        ${field('Objektadresse', 'projekt', 'adresse', p.adresse, { text: true })}
+        ${field('Datum', 'projekt', 'datum', p.datum, { type: 'date' })}
+        ${field('Bearbeiter', 'projekt', 'bearbeiter', p.bearbeiter, { text: true })}
+      </div>
+      <h2>BHKW</h2>
+      <p class="hint">Wird das Gerät zerlegt eingebracht, die Maße des größten Moduls eintragen.</p>
+      <div class="grid">
+        ${field('Typ / Bezeichnung', 'einheit', 'bezeichnung', u.bezeichnung, { text: true, ph: 'z. B. Modul 20 kW' })}
+      </div>
+      <div class="grid c3 stack" style="margin-top:12px">
+        ${field('Länge', 'einheit', 'laenge', u.laenge, { unit: 'cm' })}
+        ${field('Breite', 'einheit', 'breite', u.breite, { unit: 'cm' })}
+        ${field('Höhe', 'einheit', 'hoehe', u.hoehe, { unit: 'cm' })}
+      </div>
+      <div class="grid c2" style="margin-top:12px">
+        ${field('Gewicht', 'einheit', 'gewicht', u.gewicht, { unit: 'kg' })}
+      </div>
+      <details class="opt">
+        <summary>Annahmen für die Prüfung</summary>
+        <div class="body">
+          <div class="grid c3 stack">
+            ${field('Höhenzuschlag', 'einheit', 'zuschlag', u.zuschlag, { unit: 'cm' })}
+            ${field('Abstand je Seite', 'einheit', 'sicherheit', u.sicherheit, { unit: 'cm' })}
+            ${field('Warnschwelle', 'einheit', 'warn', u.warn, { unit: 'cm' })}
+          </div>
+          <p class="hint" style="margin-top:8px">Höhenzuschlag: Rollen oder Hubwagen unter dem Gerät. Abstand je Seite: Luft zu Wand und Türrahmen, oben einmal. Warnschwelle: Bleibt weniger Luft über, steht die Engstelle auf „Knapp“.</p>
+          <label class="check"><input type="checkbox" data-s="einheit" data-k="kippen"${u.kippen ? ' checked' : ''}>
+            <span>Gerät darf gekippt oder gelegt werden (nur mit Freigabe des Herstellers)</span></label>
+        </div>
+      </details>
+      <div class="row" style="margin-top:18px"><button class="btn primary" type="button" data-go="weg">Weiter zum Einbringweg</button></div>`;
+  }
+
+  /* ---------- Weg ---------- */
+  function renderWeg() {
+    const addBtns = Object.entries(TYPES).map(([k, v]) =>
+      `<button class="btn" type="button" data-add="${k}">${icon('plus')}${v}</button>`).join('');
+    const list = state.weg.length
+      ? `<ol class="route">${state.weg.map((el, i) => elHTML(el, i)).join('')}</ol>`
+      : `<div class="empty"><b>Noch keine Engstelle erfasst.</b>Gehen Sie den Weg vom Anlieferort bis in den Heizraum ab. Tragen Sie jede Tür, jeden Flur, jede Treppe und jede Ecke in dieser Reihenfolge ein.</div>`;
+    $('#tab-weg').innerHTML = `
+      <div class="verdict s-leer" id="verdict" role="status" aria-live="polite"></div>
+      <h2>Einbringweg</h2>
+      <p class="hint">Alle Maße in cm, als lichte Maße vor Ort gemessen. Von der Anlieferung bis zum Heizraum.</p>
+      <div class="addbar">${addBtns}</div>
+      <p class="legend">Balken: Farbe = benötigtes Maß mit Abstand, schwarze Marke = vorhandenes Maß.</p>
+      ${list}`;
+  }
+  function elHTML(el, i) {
+    const k = el.typ === 'kurve';
+    const dims = k
+      ? `<div class="grid c3 stack">
+          ${field('Gang davor', 'weg', 'breite', el.breite, { unit: 'cm', id: el.id })}
+          ${field('Gang danach', 'weg', 'breite2', el.breite2, { unit: 'cm', id: el.id })}
+          ${field('Lichte Höhe', 'weg', 'hoehe', el.hoehe, { unit: 'cm', id: el.id })}
+        </div>`
+      : `<div class="grid c2 stack" style="grid-template-columns:1fr 1fr">
+          ${field('Lichte Breite', 'weg', 'breite', el.breite, { unit: 'cm', id: el.id })}
+          ${field('Lichte Höhe', 'weg', 'hoehe', el.hoehe, { unit: 'cm', id: el.id })}
+        </div>`;
+    return `<li data-el="${el.id}" class="s-offen">
+      <span class="dot" data-dot>${i + 1}</span>
+      <div class="card">
+        <span class="tag">${TYPES[el.typ]}</span>
+        <div class="head">
+          ${field('Bezeichnung', 'weg', 'name', el.name, { text: true, id: el.id })}
+          <button class="btn icon ghost" type="button" data-up="${el.id}" aria-label="Nach oben" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button>
+          <button class="btn icon ghost" type="button" data-down="${el.id}" aria-label="Nach unten" ${i === state.weg.length - 1 ? 'disabled' : ''}>${icon('down')}</button>
+          <button class="btn icon ghost danger" type="button" data-del="${el.id}" aria-label="Engstelle löschen">${icon('trash')}</button>
+        </div>
+        ${dims}
+        <p class="hint" style="margin:8px 0 0;font-size:var(--fs-s)">${TYPE_HINT[el.typ]}</p>
+        <details class="opt" style="margin:10px 0 0">
+          <summary>Weitere Angaben</summary>
+          <div class="body"><div class="grid c2">
+            ${field('Zulässige Last', 'weg', 'last', el.last, { unit: 'kg', id: el.id })}
+            ${field('Notiz', 'weg', 'notiz', el.notiz, { text: true, id: el.id, ph: 'z. B. Stufe 12 cm' })}
+          </div></div>
+        </details>
+        <div class="res" data-res></div>
+      </div></li>`;
+  }
+  function meterRow(r) {
+    const scale = Math.max(r.clear, r.need, 1);
+    const needP = Math.min(100, r.need / scale * 100);
+    const tickP = Math.min(100, r.clear / scale * 100);
+    const sl = (r.slack >= 0 ? '+' : '−') + fmt(Math.abs(r.slack));
+    return `<div class="m s-${r.status}"><span class="lab">${r.label}</span>
+      <span class="track"><span class="need" style="width:${needP}%"></span><span class="tick" style="left:${tickP}%"></span></span>
+      <span class="num">${fmt(r.need)} / ${fmt(r.clear)} cm <b>${sl}</b></span></div>`;
+  }
+  function resHTML(r) {
+    if (r.status === 'offen') return `<span class="st s-offen">${icon('dots')}Maße fehlen</span><p class="note">Breite und Höhe eintragen, dann erscheint die Prüfung.</p>`;
+    let t = `<span class="st s-${r.status}">${icon(statusIcon(r.status))}${STATUS_TXT[r.status]}</span>`;
+    t += r.rows.map(meterRow).join('');
+    if (r.lastFail) t += `<p class="note s-fail" style="color:var(--fail)">Zulässige Last ${fmt(r.maxLast, 0)} kg liegt unter dem Gerätegewicht.</p>`;
+    if (r.mode) t += `<p class="note">${r.mode === 'schwenken' ? 'Prüfung als Schwenken um die Ecke.' : 'Prüfung als Durchschieben quer zum zweiten Gang, ohne Drehen.'}</p>`;
+    return t;
+  }
+
+  /* ---------- Leitungen ---------- */
+  function renderLeitungen() {
+    const lt = state.lt;
+    const opts = k => Object.entries(MEDIA).map(([m, n]) => `<option value="${m}"${m === k ? ' selected' : ''}>${n}</option>`).join('');
+    const cards = state.leitungen.map((l, i) => `
+      <div class="card lcard" data-line="${l.id}">
+        <div class="head">
+          <label class="f" style="flex:0 1 220px"><span class="l">Medium</span><span class="in"><select data-s="leitung" data-k="medium" data-id="${l.id}">${opts(l.medium)}</select></span></label>
+          <span style="flex:1"></span>
+          <button class="btn icon ghost" type="button" data-lup="${l.id}" aria-label="Nach oben" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button>
+          <button class="btn icon ghost" type="button" data-ldown="${l.id}" aria-label="Nach unten" ${i === state.leitungen.length - 1 ? 'disabled' : ''}>${icon('down')}</button>
+          <button class="btn icon ghost" type="button" data-lcopy="${l.id}" aria-label="Leitung duplizieren">${icon('copy')}</button>
+          <button class="btn icon ghost danger" type="button" data-ldel="${l.id}" aria-label="Leitung löschen">${icon('trash')}</button>
+        </div>
+        <div class="grid">${field('Dimension / Bezeichnung', 'leitung', 'name', l.name, { text: true, id: l.id, ph: 'z. B. DN 50 oder NYY-J 5×16 mm²' })}</div>
+        <div class="grid c3 stack" style="margin-top:12px">
+          ${field('Strecke x', 'leitung', 'dx', l.dx, { unit: 'm', id: l.id })}
+          ${field('Strecke y', 'leitung', 'dy', l.dy, { unit: 'm', id: l.id })}
+          ${field('Höhe z', 'leitung', 'dz', l.dz, { unit: 'm', id: l.id })}
+        </div>
+        <div class="grid c2" style="margin-top:12px;grid-template-columns:1fr 1fr">
+          ${field('Bögen / Winkel', 'leitung', 'bogen', l.bogen, { id: l.id, ph: '0' })}
+          ${field('Preis (optional)', 'leitung', 'preis', l.preis, { unit: '€/m', id: l.id })}
+        </div>
+        <div class="sum" data-lsum></div>
+      </div>`).join('');
+    $('#tab-leitungen').innerHTML = `
+      <h2>Anschlussleitungen</h2>
+      <p class="hint">Strecken vom Anschluss am BHKW bis zum Übergabepunkt entlang der geplanten Trasse, in Metern. Die Länge ergibt sich aus x + y + z, dazu Reserve, Bögen und je Ende ein Anschlussstück.</p>
+      <details class="opt"><summary>Zuschläge</summary><div class="body"><div class="grid c3 stack">
+        ${field('Reserve', 'lt', 'reserve', lt.reserve, { unit: '%' })}
+        ${field('Zuschlag je Bogen', 'lt', 'bogen', lt.bogen, { unit: 'm' })}
+        ${field('Anschluss je Ende', 'lt', 'ende', lt.ende, { unit: 'm' })}
+      </div></div></details>
+      ${cards || '<div class="empty"><b>Keine Leitung angelegt.</b>Fügen Sie die Leitungen hinzu, die am BHKW angeschlossen werden.</div>'}
+      <div class="row" style="margin:6px 0 18px"><label class="f" style="min-width:200px"><span class="l">Neue Leitung</span><span class="in"><select id="addLine">
+        ${Object.entries(MEDIA).map(([m, n]) => `<option value="${m}">${n}</option>`).join('')}</select></span></label>
+        <button class="btn" type="button" id="addLineBtn" style="align-self:flex-end">${icon('plus')}Hinzufügen</button></div>
+      <h2>Summen</h2>
+      <div id="ltotals"></div>`;
+  }
+
+  /* ---------- Berechnung & Anzeige ---------- */
+  let last = null;
+  function refresh() {
+    last = CALC.evaluate(state);
+    // Verdict
+    const v = $('#verdict');
+    if (v) {
+      const s = last.status;
+      const cls = s === 'geraet' ? 'offen' : s;
+      v.className = 'verdict s-' + cls;
+      let head, sub = [];
+      if (s === 'geraet') { head = 'BHKW-Maße fehlen'; sub.push('Länge, Breite und Höhe im Reiter „Gerät“ eintragen.'); }
+      else if (s === 'leer') { head = 'Noch keine Engstelle'; sub.push('Engstellen hinzufügen, dann erscheint das Ergebnis.'); }
+      else {
+        head = s === 'ok' ? 'Der Weg passt' : s === 'knapp' ? 'Der Weg passt knapp' : s === 'fail' ? 'Der Weg passt nicht' : 'Prüfung unvollständig';
+        if (last.engpass) {
+          const e = last.engpass, el = state.weg[e.index];
+          sub.push(`Engpass: ${esc(el.name)}, ${e.row} ${e.slack >= 0 ? 'mit ' + fmt(e.slack) + ' cm Luft' : 'um ' + fmt(-e.slack) + ' cm zu klein'}.`);
+        }
+        if (last.orientation) sub.push('Beste Lage: ' + last.orientation.label + '.');
+        if (last.maxW != null && last.maxH != null)
+          sub.push(`Durch den ganzen Weg passt bis: Breite ${fmt(Math.max(0, last.maxW))} cm, Höhe ${fmt(Math.max(0, last.maxH - 0))} cm.`);
+        if (s === 'fail') sub.push('Gerät zerlegen oder Kran, Fenster oder Lichtschacht prüfen.');
+      }
+      v.innerHTML = `<span class="ic">${icon(statusIcon(s === 'geraet' || s === 'leer' ? 'offen' : s))}</span><div><b>${head}</b><div class="sub">${sub.map(t => `<span>${t}</span>`).join('')}</div></div>`;
+    }
+    // Engstellen
+    state.weg.forEach((el, i) => {
+      const li = $(`li[data-el="${el.id}"]`);
+      if (!li) return;
+      const r = last.items[i] || { status: 'offen', rows: [] };
+      li.className = 's-' + r.status;
+      $('[data-dot]', li).innerHTML = r.status === 'offen' ? String(i + 1) : icon(statusIcon(r.status));
+      $('[data-res]', li).innerHTML = last.dimsOk ? resHTML(r) : `<span class="st s-offen">${icon('dots')}BHKW-Maße fehlen</span>`;
+    });
+    // Leitungen
+    state.leitungen.forEach(l => {
+      const box = $(`[data-line="${l.id}"] [data-lsum]`);
+      if (!box) return;
+      const r = CALC.lineLength(l, state.lt);
+      const cost = r.order * Math.max(0, num(l.preis));
+      box.innerHTML = r.run > 0
+        ? `Gerechnet <b>${fmt(r.len)} m</b> · Bestelllänge <b>${fmt(r.order)} m</b>${num(l.preis) > 0 ? ` · ${eur(cost)}` : ''}`
+        : '<span style="color:var(--ink-2)">Strecken eintragen, dann erscheint die Länge.</span>';
+    });
+    const tt = $('#ltotals');
+    if (tt) tt.innerHTML = totalsHTML();
+    if (!$('#tab-protokoll').hidden) renderProtokoll();
+  }
+
+  function totalsHTML() {
+    const T = CALC.totals(state);
+    const keys = Object.keys(T.by);
+    if (!keys.length) return '<p class="hint">Noch keine Leitungen.</p>';
+    const hasCost = T.all.cost > 0;
+    return `<div class="tw"><table><thead><tr><th>Medium</th><th class="r">Anzahl</th><th class="r">Gerechnet</th><th class="r">Bestellung</th>${hasCost ? '<th class="r">Kosten</th>' : ''}</tr></thead><tbody>
+      ${Object.keys(MEDIA).filter(k => T.by[k]).map(k => { const b = T.by[k]; return `<tr><td>${MEDIA[k]}</td><td class="r">${b.n}</td><td class="r">${fmt(b.len)} m</td><td class="r">${fmt(b.order)} m</td>${hasCost ? `<td class="r">${eur(b.cost)}</td>` : ''}</tr>`; }).join('')}
+      </tbody><tfoot><tr><td>Gesamt</td><td class="r">${state.leitungen.length}</td><td class="r">${fmt(T.all.len)} m</td><td class="r">${fmt(T.all.order)} m</td>${hasCost ? `<td class="r">${eur(T.all.cost)}</td>` : ''}</tr></tfoot></table></div>`;
+  }
+
+  /* ---------- Protokoll ---------- */
+  function renderProtokoll() {
+    const p = state.projekt, u = state.einheit, r = last || CALC.evaluate(state);
+    const A = r.A;
+    const dt = p.datum ? new Date(p.datum + 'T00:00:00').toLocaleDateString('de-DE') : '';
+    const wegRows = state.weg.map((el, i) => {
+      const it = r.items[i] || { status: 'offen', rows: [] };
+      const rows = it.rows.map(x => `${x.label}: ${fmt(x.need)} von ${fmt(x.clear)} cm (${x.slack >= 0 ? '+' : '−'}${fmt(Math.abs(x.slack))})`).join('<br>');
+      return `<tr><td>${i + 1}</td><td>${esc(el.name)}<br><small>${TYPES[el.typ]}${el.notiz ? ', ' + esc(el.notiz) : ''}</small></td><td>${rows || 'Maße fehlen'}${it.lastFail ? '<br>Last überschritten' : ''}</td><td class="st-cell s-${it.status}">${STATUS_TXT[it.status]}</td></tr>`;
+    }).join('');
+    const T = CALC.totals(state);
+    const hasCost = T.all.cost > 0;
+    const lRows = state.leitungen.map(l => {
+      const x = CALC.lineLength(l, state.lt);
+      return `<tr><td>${MEDIA[l.medium]}</td><td>${esc(l.name)}</td><td class="r">${x.run ? fmt(x.run) + ' m' : ''}</td><td class="r">${x.len ? fmt(x.len) + ' m' : ''}</td><td class="r">${x.order ? fmt(x.order) + ' m' : ''}</td>${hasCost ? `<td class="r">${num(l.preis) > 0 ? eur(x.order * num(l.preis)) : ''}</td>` : ''}</tr>`;
+    }).join('');
+    const verdictText = { ok: 'Der Einbringweg passt.', knapp: 'Der Einbringweg passt knapp.', fail: 'Der Einbringweg passt nicht.', offen: 'Prüfung unvollständig, es fehlen Maße.', leer: 'Keine Engstellen erfasst.', geraet: 'BHKW-Maße fehlen.' }[r.status];
+    $('#tab-protokoll').innerHTML = `
+      <div class="actions noprint">
+        <button class="btn primary" type="button" id="doPrint">${icon('print')}Drucken oder als PDF speichern</button>
+        <button class="btn" type="button" id="doSave">${icon('down-file')}Daten sichern</button>
+        <button class="btn" type="button" id="doLoad">${icon('up-file')}Daten laden</button>
+        <button class="btn" type="button" id="doCsv">${icon('down-file')}Leitungsliste (CSV)</button>
+        <button class="btn danger" type="button" id="doNew">${icon('trash')}Neues Projekt</button>
+      </div>
+      <article class="doc">
+        <h2>Einbringprotokoll BHKW</h2>
+        <dl>
+          <dt>Projekt</dt><dd>${esc(p.name) || '–'}</dd>
+          <dt>Adresse</dt><dd>${esc(p.adresse) || '–'}</dd>
+          <dt>Datum</dt><dd>${dt || '–'}</dd>
+          <dt>Bearbeiter</dt><dd>${esc(p.bearbeiter) || '–'}</dd>
+        </dl>
+        <h2>Gerät</h2>
+        <dl>
+          <dt>Typ</dt><dd>${esc(u.bezeichnung) || '–'}</dd>
+          <dt>Maße L × B × H</dt><dd>${fmt(num(u.laenge))} × ${fmt(num(u.breite))} × ${fmt(num(u.hoehe))} cm</dd>
+          <dt>Gewicht</dt><dd>${fmt(num(u.gewicht), 0)} kg</dd>
+          <dt>Annahmen</dt><dd>Höhenzuschlag ${fmt(A.z)} cm, Abstand ${fmt(A.s)} cm je Seite, Warnschwelle ${fmt(A.warn)} cm${u.kippen ? ', Kippen erlaubt' : ''}</dd>
+        </dl>
+        <h2>Einbringweg</h2>
+        <p><b class="st-cell s-${r.status === 'geraet' ? 'offen' : r.status}">${verdictText}</b>
+        ${r.orientation ? `<br>Lage beim Transport: ${r.orientation.label}.` : ''}
+        ${r.maxW != null ? `<br>Durch den ganzen Weg passt bis: Breite ${fmt(Math.max(0, r.maxW))} cm, Höhe ${fmt(Math.max(0, r.maxH))} cm.` : ''}</p>
+        ${state.weg.length ? `<div class="tw"><table><thead><tr><th>Nr.</th><th>Engstelle</th><th>Benötigt von vorhanden</th><th>Ergebnis</th></tr></thead><tbody>${wegRows}</tbody></table></div>` : '<p>Keine Engstellen erfasst.</p>'}
+        <h2>Anschlussleitungen</h2>
+        ${state.leitungen.length ? `<div class="tw"><table><thead><tr><th>Medium</th><th>Bezeichnung</th><th class="r">Trasse</th><th class="r">Gerechnet</th><th class="r">Bestellung</th>${hasCost ? '<th class="r">Kosten</th>' : ''}</tr></thead><tbody>${lRows}</tbody>
+          <tfoot><tr><td colspan="3">Gesamt</td><td class="r">${fmt(T.all.len)} m</td><td class="r">${fmt(T.all.order)} m</td>${hasCost ? `<td class="r">${eur(T.all.cost)}</td>` : ''}</tr></tfoot></table></div>` : '<p>Keine Leitungen erfasst.</p>'}
+        <p class="fine">Rechnerische Prüfung auf Grundlage der eingegebenen Maße. Maße vor Ort bestätigen. Nicht geprüft: Tragfähigkeit von Decken, Treppen und Aufzügen, Bodenbelag, Gefälle, Wendeflächen sowie Vorgaben des Herstellers. Leitungslängen: Trasse plus ${fmt(num(state.lt.reserve))} % Reserve, ${fmt(num(state.lt.bogen))} m je Bogen und ${fmt(num(state.lt.ende))} m je Ende; Bestellung auf 0,5 m aufgerundet.</p>
+        <div class="sign"><div>Ort, Datum</div><div>Unterschrift Prüfer</div></div>
+      </article>`;
+  }
+
+  /* ---------- Ereignisse ---------- */
+  function snapshot() { return JSON.stringify(state); }
+  let undoSnap = null, toastTimer;
+  function toast(text, snap) {
+    undoSnap = snap;
+    $('#toastText').textContent = text;
+    $('#toastBtn').hidden = !snap;
+    $('#toast').hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $('#toast').hidden = true; undoSnap = null; }, 7000);
+  }
+  $('#toastBtn').addEventListener('click', () => {
+    if (!undoSnap) return;
+    state = merge(defaults(), JSON.parse(undoSnap));
+    $('#toast').hidden = true; undoSnap = null;
+    save(); renderAll();
+  });
+
+  document.addEventListener('input', e => {
+    const t = e.target, s = t.dataset && t.dataset.s;
+    if (!s) return;
+    const k = t.dataset.k, val = t.type === 'checkbox' ? t.checked : t.value;
+    if (s === 'weg') { const it = state.weg.find(x => x.id === t.dataset.id); if (it) it[k] = val; }
+    else if (s === 'leitung') { const it = state.leitungen.find(x => x.id === t.dataset.id); if (it) it[k] = val; }
+    else state[s][k] = val;
+    save(); refresh();
+  });
+
+  function move(arr, id, d) {
+    const i = arr.findIndex(x => x.id === id), j = i + d;
+    if (i < 0 || j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const d = b.dataset;
+    if (d.go) return selectTab(d.go);
+    if (d.add) { state.weg.push(newEl(d.add)); save(); renderWeg(); refresh(); const li = $$('#tab-weg li').pop(); if (li) { li.scrollIntoView({ block: 'center', behavior: 'smooth' }); const inp = $('input', li); inp && inp.select(); } return; }
+    if (d.up) { move(state.weg, d.up, -1); save(); renderWeg(); return refresh(); }
+    if (d.down) { move(state.weg, d.down, 1); save(); renderWeg(); return refresh(); }
+    if (d.del) { const snap = snapshot(); const el = state.weg.find(x => x.id === d.del); state.weg = state.weg.filter(x => x.id !== d.del); save(); renderWeg(); refresh(); return toast('„' + (el ? el.name : 'Engstelle') + '“ gelöscht', snap); }
+    if (d.lup) { move(state.leitungen, d.lup, -1); save(); renderLeitungen(); return refresh(); }
+    if (d.ldown) { move(state.leitungen, d.ldown, 1); save(); renderLeitungen(); return refresh(); }
+    if (d.lcopy) { const i = state.leitungen.findIndex(x => x.id === d.lcopy); if (i >= 0) { state.leitungen.splice(i + 1, 0, { ...state.leitungen[i], id: uid() }); save(); renderLeitungen(); refresh(); } return; }
+    if (d.ldel) { const snap = snapshot(); state.leitungen = state.leitungen.filter(x => x.id !== d.ldel); save(); renderLeitungen(); refresh(); return toast('Leitung gelöscht', snap); }
+    if (b.id === 'addLineBtn') { state.leitungen.push(newLine($('#addLine').value)); save(); renderLeitungen(); refresh(); const c = $$('#tab-leitungen .lcard').pop(); c && c.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (b.id === 'doPrint') return window.print();
+    if (b.id === 'doSave') return downloadFile(fileName('json'), JSON.stringify(state, null, 2), 'application/json');
+    if (b.id === 'doLoad') return $('#fileIn').click();
+    if (b.id === 'doCsv') return downloadFile(fileName('csv'), csv(), 'text/csv;charset=utf-8');
+    if (b.id === 'doNew') { const snap = snapshot(); state = defaults(); save(); renderAll(); return toast('Neues Projekt angelegt', snap); }
+  });
+
+  $('#fileIn').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try { const snap = snapshot(); state = merge(defaults(), JSON.parse(rd.result)); save(); renderAll(); toast('Projekt geladen', snap); }
+      catch (err) { toast('Datei konnte nicht gelesen werden', null); }
+    };
+    rd.readAsText(f); e.target.value = '';
+  });
+
+  function fileName(ext) {
+    const n = (state.projekt.name || 'projekt').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-').replace(/^-|-$/g, '') || 'projekt';
+    return `einbringcheck-${n}-${state.projekt.datum || today()}.${ext}`;
+  }
+  function downloadFile(name, text, type) {
+    const blob = new Blob([text], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  function csv() {
+    const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+    const d = n => String(Math.round(n * 100) / 100).replace('.', ',');
+    const rows = [['Medium', 'Bezeichnung', 'x m', 'y m', 'z m', 'Bögen', 'Trasse m', 'Gerechnet m', 'Bestellung m', 'Preis €/m', 'Kosten €']];
+    state.leitungen.forEach(l => {
+      const r = CALC.lineLength(l, state.lt);
+      rows.push([MEDIA[l.medium], l.name, l.dx, l.dy, l.dz, l.bogen, d(r.run), d(r.len), d(r.order), l.preis, d(r.order * num(l.preis))]);
+    });
+    return '﻿' + rows.map(r => r.map(q).join(';')).join('\r\n');
+  }
+
+  /* ---------- Reiter ---------- */
+  const TABS = ['geraet', 'weg', 'leitungen', 'protokoll'];
+  function selectTab(name, focus) {
+    TABS.forEach(t => {
+      const on = t === name;
+      const btn = $('#t-' + t);
+      btn.setAttribute('aria-selected', on);
+      btn.tabIndex = on ? 0 : -1;
+      $('#tab-' + t).hidden = !on;
+      if (on && focus) btn.focus();
+    });
+    if (name === 'protokoll') renderProtokoll();
+    window.scrollTo({ top: 0 });
+  }
+  $('.tabs').addEventListener('click', e => { const b = e.target.closest('button[role=tab]'); if (b) selectTab(b.id.slice(2)); });
+  $('.tabs').addEventListener('keydown', e => {
+    const i = TABS.findIndex(t => $('#t-' + t).getAttribute('aria-selected') === 'true');
+    let j = null;
+    if (e.key === 'ArrowRight') j = (i + 1) % TABS.length;
+    if (e.key === 'ArrowLeft') j = (i + TABS.length - 1) % TABS.length;
+    if (e.key === 'Home') j = 0;
+    if (e.key === 'End') j = TABS.length - 1;
+    if (j != null) { e.preventDefault(); selectTab(TABS[j], true); }
+  });
+  window.addEventListener('beforeprint', () => { if ($('#tab-protokoll').hidden) { renderProtokoll(); } });
+
+  function renderAll() { renderGeraet(); renderWeg(); renderLeitungen(); refresh(); if (!$('#tab-protokoll').hidden) renderProtokoll(); }
+  renderAll();
+})();
+</script>
+</body>
+</html>
