@@ -57,6 +57,14 @@ Aktuell übernommen:
 - `find-skills` (vercel-labs/skills, MIT)
 - `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`
   (DietrichGebert/ponytail, MIT, Stand 96608e0), ohne die Hooks des Repos
+- `impeccable` (pbakaus/impeccable, Apache 2.0, Stand d5d8b75): SKILL.md und `reference/`,
+  ohne `scripts/` und ohne `reference/hooks.md`
+- `design-taste-frontend` = Taste-Skill (Leonxlnx/taste-skill, MIT, Stand 952435f): SKILL.md,
+  `references/`, `library/`; der Stop-Hook im Kopf der SKILL.md ist entfernt, ohne `scripts/`
+  und ohne `assets/` (38 MB Bilder)
+  → Schritte dieser beiden Skills, die ihre Skripte aufrufen (`impeccable context`, `shot`,
+  `gate.mjs` usw.), entfallen. Geprüft wird mit `qa/check.js` und `qa/a11y.js`. Bei Widerspruch
+  gelten die Regeln dieser Datei (z. B. keine CDNs, keine Google Fonts, keine erfundenen Fakten).
 - Agenten „Legal Compliance Checker“, „Accessibility Auditor“ (msitarzewski/agency-agents, MIT)
 
 ## Arbeitsumgebung des Nutzers: Dienstrechner
