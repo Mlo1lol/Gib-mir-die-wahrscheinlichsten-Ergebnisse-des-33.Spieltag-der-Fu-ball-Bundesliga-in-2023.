@@ -31,23 +31,29 @@
 <main id="inhalt">
 
   <section class="hero" id="start">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <h1>Trafostationen, schlüssel&shy;fertig bis ans Netz</h1>
-        <p>Gegossen, ausgerüstet und geliefert aus eigener Produktion in Deutschland. Nach den technischen Vorgaben Ihres Netzbetreibers.</p>
+    <div class="stage">
+      <div class="storm" aria-hidden="true"><img src="assets/img/strom.webp" alt=""><canvas id="strom"></canvas></div>
+      <div class="hero-station">
+        <img src="assets/img/station.webp" width="661" height="483" alt="Kompakte Trafostation von EWB Power mit dunklem Betonsockel und Lüftungstüren" fetchpriority="high">
+      </div>
+      <div class="wrap hero-copy">
+        <h1>Wir zähmen 36.000&nbsp;Volt.</h1>
+        <p>Schlüsselfertige Trafostationen aus eigener Produktion in Deutschland. Gebaut nach den Vorgaben Ihres Netzbetreibers.</p>
         <div class="hero-actions">
           <a class="btn btn-white" href="#kontakt">Projekt anfragen</a>
           <a class="btn btn-line" href="#station">Station von innen</a>
         </div>
       </div>
-      <div class="hero-station">
-        <img src="assets/img/station.webp" width="755" height="554" alt="Kompakte Trafostation von EWB Power mit dunklem Betonsockel und Lüftungstüren" fetchpriority="high">
-        <span class="hero-veil" aria-hidden="true"></span>
-        <span class="hero-depth"><b>1 m</b> im Boden</span>
+      <div class="wrap hero-out">
+        <h2>Rein geht Mittelspannung. Raus kommt Strom, mit dem Sie arbeiten.</h2>
       </div>
-      <dl class="hero-facts">
-        <div><dt>Transformator</dt><dd>bis 3.150&nbsp;kVA</dd></div>
+      <button class="calm-btn" type="button" aria-pressed="false">Bewegung anhalten</button>
+    </div>
+    <div class="hero-ground">
+      <dl class="wrap hero-facts">
+        <div><dt>Transformator in der Station</dt><dd>bis 3.150&nbsp;kVA</dd></div>
         <div><dt>Gewicht, voll ausgestattet</dt><dd>über 18&nbsp;t</dd></div>
+        <div><dt>Im Boden</dt><dd>rund 1&nbsp;m</dd></div>
         <div><dt>Geprüft nach</dt><dd>DIN IEC 62271-202</dd></div>
       </dl>
     </div>
@@ -109,10 +115,11 @@
   </section>
 
   <section class="operators">
+    <canvas id="raster" aria-hidden="true"></canvas>
     <div class="wrap operators-in">
       <h2>Über 800 Verteil&shy;netzbetreiber. Jeder will es anders.</h2>
       <p>Jeder Betreiber stellt eigene Anforderungen an den Netzanschluss. Wir rüsten Ihre Station so aus, dass sie zu dem passt, der bei Ihnen zuständig ist: TAB- und VDE-konform.</p>
-      <div class="dots" aria-hidden="true"><span></span></div>
+      <div class="dots" aria-hidden="true"><i>Ihrer</i></div>
     </div>
   </section>
 
@@ -162,15 +169,13 @@
   </section>
 
   <section class="fields" aria-labelledby="fields-h">
-    <div class="wrap">
-      <h2 id="fields-h">Wofür wir Stationen bauen</h2>
-      <ul class="field-row">
-        <li><img src="assets/img/feld-solar.webp" width="750" height="520" alt="Solarpark mit langen Modulreihen" loading="lazy"><h3>Solarparks</h3></li>
-        <li><img src="assets/img/feld-wind.webp" width="750" height="520" alt="Windräder auf einem Feld" loading="lazy"><h3>Windkraft</h3></li>
-        <li><img src="assets/img/feld-laden.webp" width="750" height="520" alt="Elektroauto an einer Ladestation" loading="lazy"><h3>Ladeparks</h3></li>
-        <li><img src="assets/img/feld-umspann.webp" width="750" height="520" alt="Freiluftschaltanlage eines Umspannwerks" loading="lazy"><h3>Umspannwerke</h3></li>
-      </ul>
-    </div>
+    <div class="wrap"><h2 id="fields-h">Wofür wir Stationen bauen</h2></div>
+    <ul class="zug">
+      <li><img src="assets/img/zug-solar.webp" width="1800" height="460" alt="Solarpark mit langen Modulreihen" loading="lazy"><h3>Solar</h3></li>
+      <li><img src="assets/img/zug-wind.webp" width="1800" height="460" alt="Windrad auf einem Feld" loading="lazy"><h3>Wind</h3></li>
+      <li><img src="assets/img/zug-laden.webp" width="1800" height="460" alt="Elektroauto an einer Ladestation" loading="lazy"><h3>Laden</h3></li>
+      <li><img src="assets/img/zug-umspann.webp" width="1800" height="460" alt="Freiluftschaltanlage eines Umspannwerks" loading="lazy"><h3>Umspannen</h3></li>
+    </ul>
   </section>
 
   <section class="process" id="ablauf">
@@ -249,6 +254,7 @@
     </nav>
   </div>
 </footer>
+<script src="assets/strom.js" defer></script>
 <script src="assets/ewb.js" defer></script>
 </body>
 </html>
