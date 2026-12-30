@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EWB Power: Trafostationen und Transformatoren (Design-Entwurf)</title>
+<meta name="description" content="Design-Entwurf für EWB Power: schlüsselfertige Trafostationen aus eigener Produktion in Deutschland, Transformatoren bis 100 MVA, Umspannwerke.">
+<meta name="theme-color" content="#d60614">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/ewb.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<p class="draft-note">Design-Entwurf. Nicht die offizielle Website von EWB Power.</p>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#start" aria-label="EWB Power, zum Seitenanfang"><img src="assets/img/logo.webp" width="300" height="59" alt=""></a>
+    <nav class="mainnav" id="mainnav" aria-label="Hauptnavigation">
+      <a href="#station">Trafostation</a>
+      <a href="#transformatoren">Transformatoren</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#umspannwerke">Umspannwerke</a>
+    </nav>
+    <a class="btn btn-white topbar-cta" href="#kontakt">Projekt anfragen</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">Menü</button>
+  </div>
+</header>
+
+<main id="inhalt">
+
+  <section class="hero" id="start">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1>Trafostationen, schlüssel&shy;fertig bis ans Netz</h1>
+        <p>Gegossen, ausgerüstet und geliefert aus eigener Produktion in Deutschland. Nach den technischen Vorgaben Ihres Netzbetreibers.</p>
+        <div class="hero-actions">
+          <a class="btn btn-white" href="#kontakt">Projekt anfragen</a>
+          <a class="btn btn-line" href="#station">Station von innen</a>
+        </div>
+      </div>
+      <div class="hero-station">
+        <img src="assets/img/station.webp" width="755" height="554" alt="Kompakte Trafostation von EWB Power mit dunklem Betonsockel und Lüftungstüren" fetchpriority="high">
+        <span class="hero-veil" aria-hidden="true"></span>
+        <span class="hero-depth"><b>1 m</b> im Boden</span>
+      </div>
+      <dl class="hero-facts">
+        <div><dt>Transformator</dt><dd>bis 3.150&nbsp;kVA</dd></div>
+        <div><dt>Gewicht, voll ausgestattet</dt><dd>über 18&nbsp;t</dd></div>
+        <div><dt>Geprüft nach</dt><dd>DIN IEC 62271-202</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="inside" id="station">
+    <div class="wrap">
+      <h2>Drei Geräte, ein Betonkörper</h2>
+      <div class="inside-grid">
+        <div class="cutaway">
+          <div class="cut-box" data-step="0">
+            <svg viewBox="0 0 1000 640" role="img" aria-label="Schnitt durch eine Trafostation: links die Mittelspannungsanlage, in der Mitte der Transformator, rechts die Niederspannungsverteilung. Der Sockel sitzt rund einen Meter im Boden.">
+              <rect class="earth" x="0" y="456" width="1000" height="184"/>
+              <g class="shell">
+                <path class="concrete" d="M72 118H94V440H906V118H928V604H72Z"/>
+                <rect class="cellar" x="94" y="458" width="812" height="124"/>
+                <path class="roof" d="M44 96 500 78 956 96V120H44Z"/>
+              </g>
+              <path class="ground-line" d="M0 456H72M928 456H1000"/>
+              <g class="wires">
+                <path pathLength="1" class="w w1" d="M0 548H188Q204 548 204 532V430"/>
+                <path pathLength="1" class="w w2" d="M244 430V498Q244 512 258 512H306Q320 512 320 498V160Q320 146 334 146H416Q430 146 430 160V180"/>
+                <path pathLength="1" class="w w3" d="M500 180V160Q500 146 514 146H738Q752 146 752 160V214"/>
+                <path pathLength="1" class="w w3" d="M700 384V514Q700 528 714 528H1000"/>
+                <path pathLength="1" class="w w3" d="M752 384V534Q752 548 766 548H1000"/>
+                <path pathLength="1" class="w w3" d="M804 384V554Q804 568 818 568H1000"/>
+              </g>
+              <g class="depth"><path d="M56 456V604M46 456H66M46 604H66"/><text x="4" y="512">1 m</text></g>
+            </svg>
+            <img class="dev d1" src="assets/img/rmu.webp" alt="" loading="lazy">
+            <img class="dev d2" src="assets/img/trafo.webp" alt="" loading="lazy">
+            <img class="dev d3" src="assets/img/ns.webp" alt="" loading="lazy">
+          </div>
+        </div>
+        <ol class="steps">
+          <li class="step" data-for="1">
+            <h3>Mittelspannung kommt an</h3>
+            <p>Die Schaltanlage übernimmt den Strom vom Netzbetreiber. Verbaut wird die Schneider FBX, die auf den Lieferlisten der Verteilnetzbetreiber steht.</p>
+            <p class="spec">Störlichtbogen geprüft durch das CESI-Labor, in unserer Station</p>
+          </li>
+          <li class="step" data-for="2">
+            <h3>Der Transformator wandelt um</h3>
+            <p>Ein hermetischer Verteiltransformator macht aus Mittelspannung nutzbare Niederspannung.</p>
+            <p class="spec">Bis 3.150&nbsp;kVA, bis 36&nbsp;kV Netzspannung</p>
+          </li>
+          <li class="step" data-for="3">
+            <h3>Niederspannung geht raus</h3>
+            <p>Der Schaltschrank verteilt auf Ihre Abgänge: Halle, Ladepark, Wechselrichter. Er ist modular und wird für Ihre Anwendung bestückt.</p>
+            <p class="spec">Typgeprüft und zertifiziert</p>
+          </li>
+          <li class="step" data-for="4">
+            <h3>Beton hält alles zusammen</h3>
+            <p>Den zertifizierten Betonkörper gießen wir im eigenen Werk. Nach dem Aufstellen verschwindet er rund einen Meter im Boden.</p>
+            <p class="spec">Auch begehbar bis 7,60&nbsp;m Länge und als Übergabestation</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="operators">
+    <div class="wrap operators-in">
+      <h2>Über 800 Verteil&shy;netzbetreiber. Jeder will es anders.</h2>
+      <p>Jeder Betreiber stellt eigene Anforderungen an den Netzanschluss. Wir rüsten Ihre Station so aus, dass sie zu dem passt, der bei Ihnen zuständig ist: TAB- und VDE-konform.</p>
+      <div class="dots" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <section class="trafos" id="transformatoren">
+    <div class="wrap">
+      <div class="trafos-head">
+        <h2>Welcher Transformator passt?</h2>
+        <p>Schieben Sie auf die Leistung, die Ihr Projekt braucht.</p>
+      </div>
+      <div class="finder" id="finder">
+        <div class="f-row f-control">
+          <div class="f-name"><output id="kva" for="kva-range">1.000&nbsp;kVA</output></div>
+          <div class="f-track">
+            <label class="vh" for="kva-range">Benötigte Leistung</label>
+            <input type="range" id="kva-range" min="0" max="21" step="1" value="7" aria-valuetext="1.000 kVA">
+            <div class="f-scale" aria-hidden="true"><span>50 kVA</span><span>100 MVA</span></div>
+          </div>
+        </div>
+        <ul class="f-list">
+          <li class="f-row t" style="--a:0;--b:.5714" data-from="50" data-to="3150" data-open="1">
+            <img src="assets/img/hermetik.webp" alt="" loading="lazy">
+            <div class="f-name"><h3>Hermetik</h3><p>Verteiltransformator, bis 36&nbsp;kV</p></div>
+            <div class="f-track"><i class="bar"></i><span class="f-range">ab 50&nbsp;kVA</span><span class="f-state"></span></div>
+          </li>
+          <li class="f-row t" style="--a:.1429;--b:.6667" data-from="250" data-to="5000">
+            <img src="assets/img/spreiztank.webp" alt="" loading="lazy">
+            <div class="f-name"><h3>Spreiztank</h3><p>Bis 36&nbsp;kV, Kühlung nach Projekt</p></div>
+            <div class="f-track"><i class="bar"></i><span class="f-range">250 bis 5.000&nbsp;kVA</span><span class="f-state"></span></div>
+          </li>
+          <li class="f-row t" style="--a:.1429;--b:.6667" data-from="250" data-to="5000" data-open="1">
+            <img src="assets/img/giessharz.webp" alt="" loading="lazy">
+            <div class="f-name"><h3>Gießharz</h3><p>Bis 36&nbsp;kV, Luft- oder Lüfterkühlung</p></div>
+            <div class="f-track"><i class="bar"></i><span class="f-range">ab 250&nbsp;kVA</span><span class="f-state"></span></div>
+          </li>
+          <li class="f-row t" style="--a:.6667;--b:1" data-from="5000" data-to="100000">
+            <img src="assets/img/leistung.webp" alt="" loading="lazy">
+            <div class="f-name"><h3>Leistungs&shy;transformator</h3><p>Bis 170&nbsp;kV, auch als Sonderanfertigung</p></div>
+            <div class="f-track"><i class="bar"></i><span class="f-range">5 bis 100&nbsp;MVA</span><span class="f-state"></span></div>
+          </li>
+        </ul>
+        <div class="f-foot">
+          <p id="f-note" aria-live="polite">Bis 3.150&nbsp;kVA passt der Transformator in unsere Kompaktstation.</p>
+          <a class="btn btn-red" href="#kontakt" id="f-take">Mit dieser Leistung anfragen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fields" aria-labelledby="fields-h">
+    <div class="wrap">
+      <h2 id="fields-h">Wofür wir Stationen bauen</h2>
+      <ul class="field-row">
+        <li><img src="assets/img/feld-solar.webp" width="750" height="520" alt="Solarpark mit langen Modulreihen" loading="lazy"><h3>Solarparks</h3></li>
+        <li><img src="assets/img/feld-wind.webp" width="750" height="520" alt="Windräder auf einem Feld" loading="lazy"><h3>Windkraft</h3></li>
+        <li><img src="assets/img/feld-laden.webp" width="750" height="520" alt="Elektroauto an einer Ladestation" loading="lazy"><h3>Ladeparks</h3></li>
+        <li><img src="assets/img/feld-umspann.webp" width="750" height="520" alt="Freiluftschaltanlage eines Umspannwerks" loading="lazy"><h3>Umspannwerke</h3></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="process" id="ablauf">
+    <div class="wrap process-in">
+      <div class="process-pic"><img src="assets/img/kran.webp" width="1282" height="1282" alt="Trafostation auf der Baustelle, daneben ein Mobilkran" loading="lazy"></div>
+      <div>
+        <h2>Vom Plan bis zur Wartung aus einer Hand</h2>
+        <ol class="proc">
+          <li><h3>Planen</h3><p>Einzelne Station oder ganzes Nieder- und Mittelspannungskonzept.</p></li>
+          <li><h3>Gießen</h3><p>Der Betonkörper entsteht im eigenen Werk in Deutschland.</p></li>
+          <li><h3>Ausrüsten</h3><p>Technik passend zu Netzgebiet und Einsatz.</p></li>
+          <li><h3>Liefern</h3><p>Über 18 Tonnen sind ein Schwertransport. Den fährt unsere eigene Logistik.</p></li>
+          <li><h3>Aufstellen</h3><p>Die Station wird gesetzt und geht ans Netz.</p></li>
+          <li><h3>Warten</h3><p>Wir bleiben nach der Inbetriebnahme Ihr Ansprechpartner.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="substation" id="umspannwerke">
+    <img src="assets/img/umspannwerk.webp" width="1600" height="897" alt="Leistungstransformator in einem Umspannwerk bei Sonnenuntergang" loading="lazy">
+    <div class="wrap">
+      <div class="sub-card">
+        <h2>Wir bauen auch das ganze Umspannwerk</h2>
+        <p>Unsere Ingenieure planen mit Ihnen, wickeln die Genehmigung ab und führen den Bau durch. Außendienstteams nehmen die Schaltanlagen europaweit in Betrieb und warten sie regelmäßig.</p>
+        <a class="btn btn-red" href="#kontakt">Umspannwerk besprechen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="wrap contact-in">
+      <div class="contact-copy">
+        <h2>Was soll ans Netz?</h2>
+        <p>Drei Angaben reichen für den Anfang. Wir melden uns so schnell wie möglich.</p>
+        <address>
+          <a class="big" href="tel:+4972754044100">07275 4044100</a>
+          <a class="big" href="mailto:info@ewb-power.de">info@ewb-power.de</a>
+          <span>Barthelsmühlring 22, 76870 Kandel</span>
+        </address>
+      </div>
+      <form id="anfrage" novalidate>
+        <fieldset>
+          <legend>Einsatz</legend>
+          <div class="chips">
+            <label><input type="radio" name="einsatz" value="Industrie und Gewerbe" checked><span>Industrie, Gewerbe</span></label>
+            <label><input type="radio" name="einsatz" value="Solarpark"><span>Solar</span></label>
+            <label><input type="radio" name="einsatz" value="Windkraft"><span>Wind</span></label>
+            <label><input type="radio" name="einsatz" value="Ladepark"><span>Laden</span></label>
+            <label><input type="radio" name="einsatz" value="Umspannwerk"><span>Umspannwerk</span></label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <p><label for="f-kva">Leistung, falls bekannt</label><input id="f-kva" name="leistung" autocomplete="off" placeholder="z. B. 1.000 kVA"></p>
+          <p><label for="f-ort">PLZ oder Ort des Projekts</label><input id="f-ort" name="ort" autocomplete="off"></p>
+        </div>
+        <p><label for="f-name">Name und Firma</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="field-error" id="e-name"></span></p>
+        <p><label for="f-mail">E-Mail</label><input id="f-mail" name="mail" type="email" autocomplete="email" required aria-describedby="e-mail"><span class="field-error" id="e-mail"></span></p>
+        <p><label for="f-msg">Worum geht es? (freiwillig)</label><textarea id="f-msg" name="msg" rows="3"></textarea></p>
+        <button class="btn btn-red" type="submit">Anfrage als E-Mail öffnen</button>
+        <p class="form-hint">Entwurf: Der Knopf öffnet Ihr E-Mail-Programm mit der fertigen Anfrage. Es wird nichts gespeichert. <a href="https://www.ewb-power.de/datenschutz/">Datenschutz</a></p>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/img/logo.webp" width="300" height="59" alt="EWB Power">
+    <nav aria-label="Rechtliches">
+      <a href="https://www.ewb-power.de/impressum/">Impressum</a>
+      <a href="https://www.ewb-power.de/datenschutz/">Datenschutz</a>
+      <a href="https://www.ewb-power.de/wp-content/uploads/2025/02/agb.pdf">AGB</a>
+      <a href="https://www.ewb-power.de/wp-content/uploads/2026/12/Flyer_Trafostation_EWB.pdf">Flyer Trafostation (PDF)</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/ewb.js" defer></script>
+</body>
+</html>

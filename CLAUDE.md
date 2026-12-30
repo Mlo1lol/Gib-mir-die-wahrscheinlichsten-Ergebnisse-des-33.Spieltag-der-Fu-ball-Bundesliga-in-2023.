@@ -1,6 +1,7 @@
 # Arbeitsregeln für dieses Projekt
 
 Zwei Kanzlei-Websites: `website/` (Steuerberater Koop) und `tietmann/` (Rechtsanwalt Tietmann).
+Dazu ein unaufgeforderter Design-Entwurf: `ewb/` (EWB Power, Trafostationen; Texte und Bilder von ewb-power.de).
 Die Einzeldateien `*-komplett.html` werden daraus erzeugt und nie von Hand bearbeitet.
 
 ## Abnahme: Pflicht vor jeder Auslieferung

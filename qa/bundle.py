@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut aus website/ und tietmann/ je eine eigenständige HTML-Datei:  python3 qa/bundle.py"""
+"""Baut aus website/ und tietmann/ je eine eigenständige HTML-Datei (dazu den Entwurf ewb/):  python3 qa/bundle.py"""
 import base64, re, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 MIME = {'woff2': 'font/woff2', 'webp': 'image/webp', 'svg': 'image/svg+xml', 'jpg': 'image/jpeg', 'png': 'image/png'}
@@ -37,3 +37,4 @@ def with_legal(root):
     return fn
 bundle('website/', 'koop-website-komplett.html', with_legal('website/'))
 bundle('tietmann/', 'tietmann-website-komplett.html', with_legal('tietmann/'))
+bundle('ewb/', 'ewb-website-komplett.html')

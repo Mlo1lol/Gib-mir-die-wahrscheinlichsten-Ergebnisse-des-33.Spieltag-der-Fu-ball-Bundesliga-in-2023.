@@ -20,6 +20,8 @@ const PAGES = [
   { name: 'Tietmann (Ordner)', dir: 'tietmann', file: 'index.html' },
   { name: 'Koop (Einzeldatei)', single: 'koop-website-komplett.html' },
   { name: 'Tietmann (Einzeldatei)', single: 'tietmann-website-komplett.html' },
+  { name: 'EWB (Ordner)', dir: 'ewb', file: 'index.html' },
+  { name: 'EWB (Einzeldatei)', single: 'ewb-website-komplett.html' },
 ];
 const SIZES_ALL = [[2560, 1440], [1920, 1080], [1440, 900], [1366, 768], [1280, 720], [1024, 768], [820, 1180], [390, 844], [320, 640]];
 // Eingrenzen für schnelle Einzelprüfungen:  ONLY=Koop SIZES=1920x1080 node qa/check.js
