@@ -32,7 +32,7 @@
 
   <section class="hero" id="start">
     <div class="stage">
-      <div class="storm" aria-hidden="true"><img src="assets/img/strom.webp" alt=""><canvas id="strom"></canvas></div>
+      <canvas id="atome" aria-hidden="true"></canvas>
       <div class="hero-station">
         <img src="assets/img/station.webp" width="661" height="483" alt="Kompakte Trafostation von EWB Power mit dunklem Betonsockel und Lüftungstüren" fetchpriority="high">
       </div>
@@ -40,12 +40,14 @@
         <h1>Wir zähmen 36.000&nbsp;Volt.</h1>
         <p>Schlüsselfertige Trafostationen aus eigener Produktion in Deutschland. Gebaut nach den Vorgaben Ihres Netzbetreibers.</p>
         <div class="hero-actions">
-          <a class="btn btn-white" href="#kontakt">Projekt anfragen</a>
-          <a class="btn btn-line" href="#station">Station von innen</a>
+          <a class="btn btn-white" href="#kontakt">Projekt anfragen<svg class="pfeil" viewBox="0 0 22 12" aria-hidden="true"><path class="schaft" d="M1 6h18"/><path d="M14 1l5 5-5 5"/></svg></a>
+          <a class="btn btn-line" href="#station">Station von innen<svg class="pfeil" viewBox="0 0 22 12" aria-hidden="true"><path class="schaft" d="M1 6h18"/><path d="M14 1l5 5-5 5"/></svg></a>
         </div>
       </div>
       <div class="wrap hero-out">
-        <h2>Rein geht Mittelspannung. Raus kommt Strom, mit dem Sie arbeiten.</h2>
+        <h2>Innen arbeitet ein Transformator mit bis zu 3.150&nbsp;kVA.</h2>
+        <p>Er macht aus Mittelspannung die Niederspannung, mit der Ihre Anlage arbeitet.</p>
+        <a class="btn btn-line" href="#transformatoren">Transformator finden<svg class="pfeil" viewBox="0 0 22 12" aria-hidden="true"><path class="schaft" d="M1 6h18"/><path d="M14 1l5 5-5 5"/></svg></a>
       </div>
       <button class="calm-btn" type="button" aria-pressed="false">Bewegung anhalten</button>
     </div>
@@ -131,7 +133,7 @@
       </div>
       <div class="finder" id="finder">
         <div class="f-row f-control">
-          <div class="f-name"><output id="kva" for="kva-range">1.000&nbsp;kVA</output></div>
+          <div class="f-name"><output id="kva" for="kva-range">1.000&nbsp;kVA</output><span class="walzen" aria-hidden="true"></span></div>
           <div class="f-track">
             <label class="vh" for="kva-range">Benötigte Leistung</label>
             <input type="range" id="kva-range" min="0" max="21" step="1" value="7" aria-valuetext="1.000 kVA">
@@ -162,7 +164,7 @@
         </ul>
         <div class="f-foot">
           <p id="f-note" aria-live="polite">Bis 3.150&nbsp;kVA passt der Transformator in unsere Kompaktstation.</p>
-          <a class="btn btn-red" href="#kontakt" id="f-take">Mit dieser Leistung anfragen</a>
+          <a class="btn btn-red" href="#kontakt" id="f-take">Mit dieser Leistung anfragen<svg class="pfeil" viewBox="0 0 22 12" aria-hidden="true"><path class="schaft" d="M1 6h18"/><path d="M14 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </div>
@@ -201,7 +203,7 @@
       <div class="sub-card">
         <h2>Wir bauen auch das ganze Umspannwerk</h2>
         <p>Unsere Ingenieure planen mit Ihnen, wickeln die Genehmigung ab und führen den Bau durch. Außendienstteams nehmen die Schaltanlagen europaweit in Betrieb und warten sie regelmäßig.</p>
-        <a class="btn btn-red" href="#kontakt">Umspannwerk besprechen</a>
+        <a class="btn btn-red" href="#kontakt">Umspannwerk besprechen<svg class="pfeil" viewBox="0 0 22 12" aria-hidden="true"><path class="schaft" d="M1 6h18"/><path d="M14 1l5 5-5 5"/></svg></a>
       </div>
     </div>
   </section>
@@ -254,7 +256,7 @@
     </nav>
   </div>
 </footer>
-<script src="assets/strom.js" defer></script>
+<script src="assets/atom.js" defer></script>
 <script src="assets/ewb.js" defer></script>
 </body>
 </html>

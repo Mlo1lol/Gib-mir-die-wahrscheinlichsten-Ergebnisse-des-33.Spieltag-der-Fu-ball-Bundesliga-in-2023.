@@ -19,7 +19,7 @@ p{text-wrap:pretty}a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:2px solid transparent;border-radius:4px;font:600 1rem/1.2 "Archivo",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,transform .15s}
 .btn:active{transform:translateY(2px)}
 .btn-white{background:#fff;color:var(--ink)}.btn-white:hover{background:var(--ink);color:#fff}
-.btn-line{border-color:#fff;color:#fff}.btn-line:hover{background:#fff;color:var(--red)}
+.btn-line{border-color:#fff;color:#fff}.btn-line:hover{background:#fff;color:var(--ink)}
 .btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--ink)}
 
 .draft-note{background:var(--ink);color:#fff;font-size:.8125rem;line-height:1.3;padding:8px 20px;text-align:center}
@@ -32,31 +32,30 @@ p{text-wrap:pretty}a{color:inherit}
 .topbar-cta{min-height:44px;padding:8px 18px}
 .menu-btn{display:none}
 
-/* Auftakt: der Wirbel wird in die Station gezogen und kommt geordnet wieder heraus.
-   --s (0..1) setzt ewb.js aus der Scrollposition; ohne JS und in der ruhigen Fassung bleibt 0. */
-.hero{background:var(--red-deep);color:#fff;--s:0;--in:1;--out:0}
-.stage{position:relative;overflow:hidden;background:var(--red);height:max(calc(100svh - var(--bar) - 33px),480px);--earth:clamp(110px,24svh,320px);--sw:min(39vw,940px,(100svh - var(--bar))*.7);--right:calc(min(740px,50vw - clamp(20px,4vw,64px)) - var(--sw)/2)}
-.stage::before{content:"";position:absolute;inset:auto 0 0;height:var(--earth);background:var(--red-deep)}
-.storm,.storm canvas{position:absolute;inset:0;width:100%;height:100%}
-.storm{-webkit-mask:linear-gradient(90deg,rgba(0,0,0,var(--s)) 44%,#000 64%);mask:linear-gradient(90deg,rgba(0,0,0,var(--s)) 44%,#000 64%)}
-.storm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gl .storm img{display:none}
-.hero-station{position:absolute;left:50%;width:var(--sw);bottom:calc(var(--earth) - var(--sw)*.1958);transform:translateX(calc(-50% + var(--right)*(1 - var(--s))))}
-.hero-station img{width:100%}
+/* Auftakt: Die Station setzt sich im Takt eines Energiepulses aus Protonen und Elektronen zusammen (atom.js).
+   Ohne JS, ohne WebGL steht hier das Foto. --in/--out setzt ewb.js aus der Scrollposition. */
+.hero{background:var(--night);color:#fff;--in:1;--out:0;--night:#0b0b0d}
+.stage{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 74% 52%,#4a060d,transparent 75%) var(--night);height:max(calc(100svh - var(--bar)),480px);--sw:min(42vw,500px + 14.5vw,(100svh - var(--bar))*.94);--mid:49%;--right:calc(min(740px + (50vw - 740px)*.45,50vw - clamp(20px,4vw,64px)) - var(--sw)*.47)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-station{position:absolute;left:50%;top:var(--mid);width:var(--sw);transform:translate(calc(-50% + var(--right)),-50%)}
+.hero-station img{width:100%;filter:brightness(1.7)}
+.gl .hero-station img{clip-path:inset(50%)}
 .hero-copy{position:relative;padding-top:clamp(28px,8svh,96px);opacity:var(--in);visibility:visible;transform:translateX(calc((1 - var(--in))*-14vw))}
-.hero-copy h1{font-size:clamp(2.9rem,min(7.1vw,15svh),8.4rem);font-weight:800;font-stretch:125%;line-height:.9;letter-spacing:-.045em;max-width:7.2em}
+.hero-copy h1{font-size:clamp(2.9rem,min(7.1vw,15svh),7.2rem);font-weight:800;font-stretch:125%;line-height:.9;letter-spacing:-.045em;max-width:7.2em}
 .hero-copy p{font-size:clamp(1.0625rem,1.35vw,1.375rem);line-height:1.45;max-width:27em;margin-top:clamp(16px,3svh,32px)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,3.4svh,36px)}
 .hero-out{position:absolute;left:0;right:0;top:clamp(20px,5.5svh,64px);opacity:var(--out);transform:translateX(calc((1 - var(--out))*14vw))}
-.hero-out h2{font-size:clamp(1.75rem,min(4.3vw,7.4svh),5.6rem);max-width:17em}
+.hero-out h2{font-size:clamp(1.75rem,min(4.3vw,7.4svh),5.6rem);max-width:11.5em}
+.hero-out p{font-size:clamp(1.0625rem,1.35vw,1.375rem);line-height:1.45;max-width:25em;margin-top:clamp(14px,2.6svh,28px)}
+.hero-out .btn{margin-top:clamp(16px,3svh,32px)}
 .away{visibility:hidden!important}
-.calm-btn{position:absolute;right:clamp(20px,4vw,64px);bottom:14px;min-height:44px;background:none;border:0;color:#fff;font:500 .9375rem "Archivo",Arial,sans-serif;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;padding:0 4px;display:none}
+.calm-btn{position:absolute;right:clamp(20px,4vw,64px);bottom:44px;min-height:44px;background:none;border:0;color:#fff;font:500 .9375rem "Archivo",Arial,sans-serif;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;padding:0 4px;display:none}
 .gl .calm-btn{display:block}
-.hero-ground{background:var(--red-deep);position:relative}
+.hero-ground{background:var(--red);position:relative}
 .hero-facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px 32px;padding:44px 0 44px}
 .hero-facts dt{font-size:.9375rem;line-height:1.3}
 .hero-facts dd{font-size:clamp(1.25rem,1.8vw,1.9rem);font-weight:700;font-stretch:112%;line-height:1.2;margin-top:4px;white-space:nowrap}
-.ride{height:calc(100svh - var(--bar) + 125svh)}
+.ride{height:calc(100svh - var(--bar) + 170svh)}
 .ride .stage{position:sticky;top:var(--bar)}
 html:not(.ridden) .hero-out{position:relative;top:auto;opacity:1;transform:none;display:none}
 
@@ -90,7 +89,7 @@ html:not(.ridden) .hero-out{position:relative;top:auto;opacity:1;transform:none;
 .operators canvas{position:absolute;inset:0;width:100%;height:100%}
 .operators-in{position:relative}
 .dots{grid-column:1/-1;aspect-ratio:50/16;position:relative;background:radial-gradient(circle,rgb(255 42 56/var(--d,1)) 0 27%,transparent 30%) 0 0/calc(100%/50) calc(100%/16)}
-.dots i{position:absolute;left:67%;top:59.375%;transform:translate(-50%,-50%);opacity:var(--d,1);font-style:normal;font-weight:700;font-size:1rem;line-height:1;background:#fff;color:var(--ink);padding:10px 14px;border-radius:99px}
+.dots i{position:absolute;left:67%;top:59.375%;transform:translate(-50%,-50%);opacity:var(--schild,1);font-style:normal;font-weight:700;font-size:1rem;line-height:1;background:#fff;color:var(--ink);padding:10px 14px;border-radius:99px}
 .trafos{padding:var(--sec-pad) 0}
 .trafos-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px}
 .trafos-head p{font-size:1.125rem;color:var(--mute)}
@@ -183,10 +182,9 @@ form .btn{justify-self:start}
   .mainnav.open+.topbar-cta{display:none}.mainnav.open~.menu-btn{margin-left:auto}
   html:not(.js) .mainnav{display:none}
   .mainnav a{font-size:1.375rem;padding:12px 0}
-  .stage{--earth:clamp(84px,30svh - 108px,280px);--sw:min(88vw,max(240px,(100svh - var(--bar))*.5));--right:0px}
+  .stage{--sw:min(94vw,(100svh - var(--bar))*.62,680px);--right:0px;--mid:71%;background:radial-gradient(80% 45% at 50% 71%,#4a060d,transparent 75%) var(--night)}
   .hero-out h2{font-size:clamp(1.75rem,min(7vw,9svh),3.6rem)}
   .hero-copy h1{font-size:clamp(2.2rem,min(12.4vw,11svh),6.4rem)}
-  .storm{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,var(--s)) 38%,#000 60%);mask:linear-gradient(180deg,rgba(0,0,0,var(--s)) 38%,#000 60%)}
   .hero-facts{grid-template-columns:1fr 1fr;padding:24px 0 32px}
   .inside-grid,.operators-in,.process-in,.contact-in{grid-template-columns:minmax(0,1fr)}
   .cutaway{top:var(--bar);background:var(--ground);padding:10px 0;z-index:2}
@@ -215,4 +213,22 @@ form .btn{justify-self:start}
   .zug li::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(23,25,27,.72),rgba(23,25,27,.45) 55%,rgba(23,25,27,0) 85%)}
   .zug h3{z-index:2;font-size:clamp(2.2rem,11vw,5rem);transform:translate(calc((1 - var(--z,1))*14vw),-50%)}
 }
-@media (max-width:900px) and (max-height:500px){.stage{--right:25vw}}
+@media (max-width:900px) and (max-height:500px){.stage{--right:23vw;--mid:52%;--sw:46vw}}
+
+/* Bedienung: Pfeil wächst aus dem Haken, Ziffern rollen wie am Zähler, Haken zeichnet sich */
+.pfeil{width:22px;height:12px;margin-left:1px;flex:none;fill:none;stroke:currentColor;stroke-width:2;transition:transform .3s var(--ease)}
+.pfeil .schaft{stroke-dasharray:18;stroke-dashoffset:18;transition:stroke-dashoffset .3s var(--ease)}
+.btn:hover .pfeil,.btn:focus-visible .pfeil{transform:translateX(4px)}
+.btn:hover .schaft,.btn:focus-visible .schaft{stroke-dashoffset:0}
+.walzen{display:none}
+.rollt{position:relative}
+.rollt #kva{clip-path:inset(50%);position:absolute}
+.rollt .walzen{display:inline-flex;font-size:clamp(2.2rem,3.4vw,3.6rem);font-weight:700;font-stretch:112%;letter-spacing:-.025em;line-height:1.1;color:var(--red);font-variant-numeric:tabular-nums;white-space:pre}
+.walze{display:block;height:1.1em;overflow:hidden}
+.walze>span{display:block;transform:translateY(calc(var(--n)*-1.1em));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.walze>span>span{display:block;height:1.1em}
+.haken{width:22px;height:22px;display:inline-block;vertical-align:-5px;margin-right:8px;fill:none;stroke:var(--red);stroke-width:2.5}
+.haken *{stroke-dasharray:60;animation:zeichnen .6s var(--ease) both}.haken path{animation-delay:.35s}
+@keyframes zeichnen{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.pfeil,.pfeil .schaft,.walze>span{transition:none}.haken *{animation:none}}
+@media (max-width:900px) and (max-height:500px){.stage{--right:27vw;--sw:40vw}.hero-copy p,.hero-out p{max-width:21em}}
